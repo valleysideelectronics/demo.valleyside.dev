@@ -100,11 +100,11 @@ a:hover { color: var(--navy); }
 .site-top { position: sticky; top: 0; z-index: 50; }
 
 .demo-banner {
-  background: var(--navy-950);
-  color: #d5e1ec;
+  background: #141A19; /* Valleyside showcase bar */
+  color: #D9DED9;
   font-size: .8125rem;
   line-height: 1.35;
-  --focus: #7fe3d8;
+  --focus: #C3D4DC;
 }
 .demo-inner {
   display: flex; align-items: center; justify-content: space-between;
@@ -112,13 +112,13 @@ a:hover { color: var(--navy); }
 }
 .demo-banner p { margin: 0; }
 .demo-banner strong {
-  color: var(--navy-950); background: var(--sea-300); border-radius: 4px;
+  color: #141A19; background: #C3D4DC; border-radius: 4px;
   padding: 1px 6px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; font-size: .72rem;
 }
 .demo-banner .sep { opacity: .55; margin: 0 .45em; }
 .demo-links { display: flex; gap: 14px; flex: none; }
 .demo-banner a { color: #fff; font-weight: 600; }
-.demo-banner a:hover { color: var(--sea-300); }
+.demo-banner a:hover { color: #C3D4DC; }
 .demo-mid, .demo-short { display: none; }
 @media (max-width: 860px) {
   .demo-full { display: none; }
