@@ -16,7 +16,7 @@ export async function newCustomerDialog() {
   const res = await openDialog({
     title: 'New customer',
     bodyHtml: `
-      <p class="muted small">Demo only: nothing leaves this browser. Use made-up details.</p>
+      <p class="muted small">Demo only: nothing you enter leaves this browser. Use made-up details.</p>
       <label class="field"><span class="field__label">Name or business</span><input name="name" required maxlength="60" autofocus></label>
       <div class="form-grid">
         <label class="field"><span class="field__label">Type</span><select name="type"><option>Retail</option><option>Marina</option><option>Guide</option><option>Business</option></select></label>

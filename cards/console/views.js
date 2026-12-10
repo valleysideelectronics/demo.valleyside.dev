@@ -40,7 +40,7 @@ export function shell(app) {
   return h("div.app",
     sidebar(app),
     h("div.main",
-      app.demo ? h("div.demo-ribbon", h("b", "DEMO"), h("span", "Sample roster of fictional members, signed with a key made for this visit. Nothing here is real or leaves this browser."),
+      app.demo ? h("div.demo-ribbon", h("b", "DEMO"), h("span", "Sample roster of fictional members, signed with a key made for this visit. Nothing here is real, and nothing you enter here leaves this browser."),
         h("button.btn.sm", { on: { click: () => app.resetDemo() } }, icon("refresh"), "Reset demo")) : null,
       app.viewOnly ? h("div.demo-ribbon", h("b", "VIEW ONLY"), h("span", "Unlock the signing key to issue, cancel or publish."),
         h("button.btn.sm.primary", { on: { click: () => { app.viewOnly = false; app.render(); } } }, icon("unlock"), "Unlock")) : null,
@@ -652,7 +652,7 @@ async function publishModal(app) {
         h("ul", { style: { margin: 0, paddingLeft: "20px", color: "var(--ink-2)", fontSize: "13.5px" } },
           h("li", "Nothing to upload. The console put the new list online for you."),
           h("li", "Members' phones pick it up within about six hours of having signal, and those cards turn grey."),
-          app.demo ? h("li", { class: "muted" }, "In this demo, publishing is simulated and nothing leaves your browser.") : null)),
+          app.demo ? h("li", { class: "muted" }, "In this demo, publishing is simulated and nothing you enter leaves your browser.") : null)),
       h("div.modal-foot", h("button.btn.primary", { on: { click: closeOverlay } }, "Done"))));
     return;
   }
