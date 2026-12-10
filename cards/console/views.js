@@ -167,8 +167,8 @@ function overview(app) {
 
   const promise = h("div.promise",
     promiseCard("signal", "Works with no signal", "The phone checks the signature itself. A card is as good in a cove as at the dock."),
-    promiseCard("shield", "Can't be faked", "Change one letter and the check fails. A screenshot fails too: the card is live."),
-    promiseCard("bolt", "Nothing per member", "No per-record monthly fees. Sign as many cards as you have members."));
+    promiseCard("shield", "Hard to fake", "Change one letter and the check fails. A screenshot is easy to spot: the card shows a moving clock."),
+    promiseCard("bolt", "Made for clubs", "Add members, sign their cards, and renew or cancel them from one list."));
 
   return [hero, tiles, h("div.grid.g-main", { style: { marginTop: "16px" } }, h("div.grid", chart, feed), h("div.grid", mix, due)), promise];
 }
@@ -651,7 +651,7 @@ async function publishModal(app) {
         h("p", { style: { margin: 0, color: "var(--ink-2)" } }, `Signed with your key and published: ${count}. Each list replaces the last, so it always contains every canceled card that hasn't expired.`),
         h("ul", { style: { margin: 0, paddingLeft: "20px", color: "var(--ink-2)", fontSize: "13.5px" } },
           h("li", "Nothing to upload. The console put the new list online for you."),
-          h("li", "Members' phones pick it up within a few hours of having signal, and those cards turn grey."),
+          h("li", "Members' phones pick it up within about six hours of having signal, and those cards turn grey."),
           app.demo ? h("li", { class: "muted" }, "In this demo, publishing is simulated and nothing leaves your browser.") : null)),
       h("div.modal-foot", h("button.btn.primary", { on: { click: closeOverlay } }, "Done"))));
     return;
@@ -665,7 +665,7 @@ async function publishModal(app) {
       h("pre.json", { style: { maxHeight: "140px", whiteSpace: "pre-wrap", wordBreak: "break-all" } }, token),
       h("ol", { style: { margin: 0, paddingLeft: "20px", color: "var(--ink-2)", fontSize: "13.5px" } },
         h("li", "Upload this file, replacing the old one, at ", h("span.mono", app.issuer.revocationUrl || "(set the address in Settings)"), "."),
-        h("li", "Phones pick it up within a few hours of having signal."))),
+        h("li", "Phones pick it up within about six hours of having signal."))),
     h("div.modal-foot",
       h("button.btn", { on: { click: () => copyText(token, "List copied") } }, icon("copy"), "Copy"),
       h("button.btn.primary", { on: { click: () => { const a = h("a", { href: URL.createObjectURL(new Blob([token], { type: "text/plain" })), download: fileName }); document.body.append(a); a.click(); a.remove(); } } }, icon("download"), `Download ${fileName}`)));
