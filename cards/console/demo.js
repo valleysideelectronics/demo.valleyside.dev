@@ -80,9 +80,14 @@ export async function buildDemo(today) {
     const w = r();
     const joinDay = w < 0.42 ? Math.floor(r() * 10) : w < 0.62 ? 55 + Math.floor(r() * 35)
       : w < 0.8 ? 100 + Math.floor(r() * 30) : 130 + Math.floor(r() * 70);
-    const issuedD = addDays(season.start, joinDay);
+    // Off-season (December to February) the sign-ups come from the season that just ended, and no date is in the
+    // future: otherwise a short plan could expire before its start date and the demo would not load.
+    const base = season.inSeason ? season.start : `${year - 1}-03-01`;
+    let issuedD = addDays(base, joinDay);
+    if (issuedD > today) issuedD = today;
     const shortPlan = r() < 0.14;
-    const expires = shortPlan ? addDays(today, 3 + Math.floor(r() * 26)) : season.end;
+    let expires = shortPlan ? addDays(today, 3 + Math.floor(r() * 26)) : season.end;
+    if (expires < issuedD) expires = addDays(issuedD, 30);
     const num = `MA-${year}-${String(101 + i).padStart(4, "0")}`;
     const m = {
       id: `demo-${i}`, num, name: displayName, tier, boats, issued: issuedD, expires,
