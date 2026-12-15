@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://valleyside.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interactive demos | Valleyside Electronics LLC</title>
 <meta name="description" content="Click through working examples of what Valleyside Electronics LLC builds: a business back office, a small-business website, online booking and a membership card console. Fictional businesses, sample data.">
@@ -345,7 +346,7 @@
     </div>
   </div>
 </footer>
-<script>document.querySelectorAll('.nav-mobile a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').removeAttribute('open');});});</script>
-<script src="https://valleyside.dev/pulse.js" defer></script>
+<script src="/nav.js"></script>
+<script src="/pulse.js" defer></script>
 </body>
 </html>
