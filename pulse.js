@@ -15,7 +15,9 @@
     try {
       const u = new URL(endpoint);
       for (const [k, v] of Object.entries(params)) if (v) u.searchParams.set(k, String(v).slice(0, 200));
-      fetch(u.href, { keepalive: true, mode: 'no-cors', credentials: 'omit', cache: 'no-store' }).catch(() => {});
+      // referrerPolicy: the counter reads which site this is from the Referer, so send just the origin, even on pages
+      // that set no-referrer (the cards demo).
+      fetch(u.href, { keepalive: true, mode: 'no-cors', credentials: 'omit', cache: 'no-store', referrerPolicy: 'strict-origin' }).catch(() => {});
     } catch (e) { /* counting must never break the page */ }
   };
   const event = (name) => send({ e: name, p: location.pathname });
